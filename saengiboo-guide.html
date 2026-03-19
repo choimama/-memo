@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>최상위권 생기부 특강 정리</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --border: #2a2a3a;
+    --accent: #c8a96e;
+    --accent2: #7b9cff;
+    --accent3: #ff7b7b;
+    --text: #e8e6df;
+    --text-muted: #888899;
+    --text-dim: #555566;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* Header */
+  header {
+    position: relative;
+    padding: 80px 40px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .header-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  header h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.2s;
+  }
+
+  header h1 span {
+    color: var(--accent);
+  }
+
+  .header-sub {
+    margin-top: 20px;
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 600px;
+    border-left: 2px solid var(--accent);
+    padding-left: 16px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.35s;
+  }
+
+  .header-meta {
+    margin-top: 32px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.45s;
+  }
+
+  .meta-tag {
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 2px;
+    background: var(--surface);
+  }
+
+  /* Decorative line */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent) 0%, transparent 60%);
+    margin: 0 auto;
+    max-width: 900px;
+    padding: 0 40px;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 0.5s;
+  }
+
+  /* Main content */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 40px 100px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 72px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    font-weight: 600;
+    min-width: 28px;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+
+  .section-title em {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px 28px;
+    position: relative;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+    background: var(--surface2);
+  }
+
+  .card-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .card-label.good { color: #7bcf9a; }
+  .card-label.bad { color: var(--accent3); }
+  .card-label.key { color: var(--accent2); }
+  .card-label.neutral { color: var(--accent); }
+
+  .card p, .card li {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.9;
+  }
+
+  .card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .card ul li::before {
+    content: '—';
+    color: var(--accent);
+    margin-right: 10px;
+    font-size: 12px;
+  }
+
+  .card strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Quote block */
+  .quote-block {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 20px 28px;
+    margin: 24px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .quote-block p {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.9;
+    font-style: italic;
+  }
+
+  /* Flow diagram */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 24px 0;
+    padding: 24px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 100px;
+    text-align: center;
+  }
+
+  .flow-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .flow-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .flow-arrow {
+    color: var(--text-dim);
+    font-size: 18px;
+    margin: 0 4px;
+    align-self: flex-start;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  thead tr {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  thead th {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+
+  tbody tr:hover { background: var(--surface2); }
+
+  tbody td {
+    padding: 14px 20px;
+    color: var(--text-muted);
+    vertical-align: top;
+    line-height: 1.7;
+  }
+
+  tbody td:first-child {
+    color: var(--text);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Compare */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+
+  .compare-card {
+    padding: 24px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  .compare-card.pass {
+    border-color: #7bcf9a33;
+    background: #7bcf9a08;
+  }
+
+  .compare-card.fail {
+    border-color: #ff7b7b33;
+    background: #ff7b7b08;
+  }
+
+  .compare-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .compare-badge.pass { background: #7bcf9a22; color: #7bcf9a; }
+  .compare-badge.fail { background: #ff7b7b22; color: #ff7b7b; }
+
+  .compare-card p { font-size: 13px; color: var(--text-muted); line-height: 1.8; }
+
+  /* Highlight pill */
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+    margin: 0 2px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 40px;
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    border-top: 1px solid var(--border);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    header, main { padding-left: 24px; padding-right: 24px; }
+    header { padding-top: 50px; }
+    .flow { flex-direction: column; align-items: flex-start; }
+    .flow-arrow { transform: rotate(90deg); align-self: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="header-label">정성민 특강 · 2025.03.19</p>
+  <h1>최상위권의<br><span>생기부</span></h1>
+  <p class="header-sub">"본인의 고민이 담긴, 융합적 생기부 — 태도와 시도 자체에 가치가 있다"</p>
+  <div class="header-meta">
+    <span class="meta-tag">학생부종합전형</span>
+    <span class="meta-tag">탐구역량</span>
+    <span class="meta-tag">융합</span>
+    <span class="meta-tag">의대/상위권</span>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<main>
+
+  <!-- 1. 탐구역량 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">탐구역량 — <em>동기와 흐름</em>이 전부다</h2>
+    </div>
+
+    <p style="font-size:14px; color:var(--text-muted); margin-bottom:20px;">입사관이 원하는 탐구 전개 공식:</p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-dot"></div>
+        <span class="flow-text">교과서<br>내용 학습</span>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <div class="flow-dot"></div>
+        <span class="flow-text">궁금증<br>발생</span>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <div class="flow-dot"></div>
+        <span class="flow-text">탐구 주제<br>설정</span>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <div class="flow-dot"></div>
+        <span class="flow-text">책/논문으로<br>심화</span>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <div class="flow-dot"></div>
+        <span class="flow-text">확장</span>
+      </div>
+    </div>
+
+    <div class="compare-grid" style="margin-top:20px;">
+      <div class="compare-card pass">
+        <span class="compare-badge pass">✓ 좋은 예</span>
+        <p>생명과학 신경계 단원 → 시냅스 가소성 궁금증 → 알츠하이머 발병 기전 심화 → 《기억의 뇌과학》 읽고 확장</p>
+        <p style="margin-top:10px;">삼국사기(1-1) → 심화(1-2) → 2학년 4.19/5.18 사회 갈등 탐구 → 웹소설 속 갈등 서사 분석</p>
+      </div>
+      <div class="compare-card fail">
+        <span class="compare-badge fail">✗ 나쁜 예</span>
+        <p>알츠하이머를 처음부터 결론으로 정해놓고 역방향으로 씀</p>
+        <p style="margin-top:10px;">dbpia/riss 논문 키워드 뽑아 정리한 수준 → 의학 대백과 타입, 입사관이 바로 알아챔</p>
+        <p style="margin-top:10px;">고교생에게 너무 과한 주제 나열 → "엄마가 의사" 티 남</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="card-label key">핵심 원칙</div>
+      <ul>
+        <li><strong>탐구 동기</strong>가 생기부에서 가장 높은 비중 차지해야 함</li>
+        <li>직접 공부한 학생은 훨씬 <strong>지엽적이고 구체적인 주제</strong>를 잡는다</li>
+        <li>탐구 동기가 있어도 안 적히면 손해 → <strong>반드시 기록</strong></li>
+        <li>생기부는 한 방에 만들어지지 않는다 → <strong>1학년부터 장기적으로 쌓는 태도</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. 융합역량 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">융합역량 — <em>교과간 / 항목간 / 학년간</em> 연계</h2>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-label key">현재 입사관 기준</div>
+      <p>3개 이상 융합이 되어 있는지를 핵심으로 본다. 공부를 많이 하다 보면 <strong>자연스럽게</strong> 융합이 된다. 억지로 만들려 하지 말 것.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>융합 유형</th>
+            <th>예시 내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>지구과학 × 수학</td>
+            <td>별의 시선 속도 그래프 불규칙성 → 삼각함수 합성으로 수학적 설명, Sine 중첩 시뮬레이션</td>
+          </tr>
+          <tr>
+            <td>수학 × 물리</td>
+            <td>흑체복사 플랑크 곡선 면적 → 가우스-르장드르 구적법으로 고교 수준 수치 계산</td>
+          </tr>
+          <tr>
+            <td>인문 × 수학 × AI<br><span style="color:var(--accent); font-size:11px;">의대 합격</span></td>
+            <td>에리히 프롬 《자유로부터의 도피》 → AI 강화학습·엔트로피로 수리적 모델화</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="quote-block" style="margin-top:20px;">
+      <p>"하늘에서 새로운 것 찾지 말고, 기존 지식을 살짝 비틀어서 합칠 것"</p>
+    </div>
+  </div>
+
+  <!-- 3. 수학역량 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">수학역량 — <em>어떤 과목이든</em> 반드시 포함</h2>
+    </div>
+    <div class="card">
+      <div class="card-label neutral">왜 중요한가</div>
+      <ul>
+        <li>학생들이 유독 수학적 탐구를 못함 → <strong>합격률을 높이는 핵심 포인트</strong></li>
+        <li>수학 자체가 어려우면 <strong>수학 안에서만 탐구</strong>해도 충분</li>
+        <li>지구과학, 생명과학 등 모든 과목에 수학적 고민이 포함되어야 함</li>
+        <li>교과과정 안에서 궁금한 것을 질문으로 던지고 탐구하는 것만으로 좋은 평가 가능</li>
+        <li>수상실적 없어도 탐구로 증명 가능</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. 인문학 소양 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">인문학 소양 — <em>의대 지망이라면</em> 필수</h2>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card fail">
+        <span class="compare-badge fail">전교 5등 — 탈락</span>
+        <p>한국사 인물 나열식 서술</p>
+        <p style="margin-top:8px; color: var(--accent3); font-size:12px;">면접 첫 질문: "의대 가려고 발버둥쳤구나" → 수시 탈락 후 재수 정시</p>
+      </div>
+      <div class="compare-card pass">
+        <span class="compare-badge pass">전교 1등 — 합격</span>
+        <p>임나일본부 논란을 한·중·일·국제 학계 자료로 비판적 검토</p>
+        <p style="margin-top:8px; color: #7bcf9a; font-size:12px;">올바른 역사관 정립을 위해 스스로 찾아본 태도가 포인트</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 외국어 역량 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">외국어역량 — <em>영어 과목 자체</em>의 노력이 드러나야</h2>
+    </div>
+    <div class="card">
+      <div class="card-label neutral">포인트</div>
+      <ul>
+        <li>세특 논의 초점은 <strong>영어에</strong> 있어야 함 (특히 인문계)</li>
+        <li>수학·AI 발표 후 표현 한계를 느끼고 스스로 <strong>'표현 개선 노트'</strong> 작성 → 성실함이 보임</li>
+        <li>평가 후에도 원어민 표현·영문 논문 찾아 정리하는 자기주도성</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. 학업 태도 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">학업태도 — <em>솔직함 하나</em>가 태도점수를 올린다</h2>
+    </div>
+    <div class="quote-block">
+      <p>학기 초 수업이 어색할 때 먼저 적극적으로 답한 학생 — 이 <strong style="font-style:normal; color:var(--accent)">솔직한 멘트 하나</strong>만으로도 태도점수 고평가. 입사관은 이런 학생에게 <strong style="font-style:normal; color:var(--accent)">2단계 기회를 주고 싶어한다</strong>.</p>
+    </div>
+  </div>
+
+  <!-- 7. 공동체 역량 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">공동체역량 — <em>진짜 협력 과정</em>이 보여야</h2>
+    </div>
+    <div class="card">
+      <div class="card-label key">핵심</div>
+      <ul>
+        <li>동아리에서 <strong>함께 하는 것, 양보, 이타적 행동</strong>이 핵심</li>
+        <li>서울대 아로리에 올라오는 이유: <strong>진짜 협력 과정</strong>이 나오기 때문</li>
+        <li>특수교육반 학생 도우미 자발 지원, 심리학 자료까지 직접 찾아봄 → 좋은 예</li>
+        <li>같이 한 일을 혼자 한 것처럼 쓸 필요 없음 → <strong>같이 한 걸로 써도 좋다</strong></li>
+      </ul>
+    </div>
+    <div class="quote-block" style="margin-top:16px;">
+      <p>"진심이 아름답지 않아도 텍스트에 그렇게 나오지 않는다 — 어쨌든 그 활동 자체를 하는 게 중요하다"</p>
+    </div>
+  </div>
+
+  <!-- 8. 창체 매트릭스 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">창의적 체험활동 — <em>역량 × 프로그램 매트릭스</em></h2>
+    </div>
+    <div class="card">
+      <div class="card-label neutral">전략</div>
+      <ul>
+        <li><strong>세로축</strong>: 학교 프로그램 (동아리, 학습관리, 테마특강, 진로활동, 봉사 등)</li>
+        <li><strong>가로축</strong>: 채워야 할 역량 (생명과학/화학, 수학, 진로/의학, IT, 인문학, 외국어, 실험, 독서, 공동체)</li>
+        <li>미리 매트릭스를 짜고 <strong>필요한 활동을 계획적으로 채워나갈 것</strong></li>
+        <li>AI에게 탐구 내용 요약 올려주면 관련 책 추천 → <strong>모의탐구 활동 매뉴얼로 활용</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 9. Q&A -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2 class="section-title">Q&A <em>실전 정리</em></h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>질문</th>
+            <th>답변</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>봉사활동</td>
+            <td>봉사다운 봉사여야 함. 분리수거 담당, 급식 도우미 등 실질적인 것. 봉사를 위한 봉사는 ✗</td>
+          </tr>
+          <tr>
+            <td>특목고 vs 일반고 생기부</td>
+            <td>NO. 2단계에 쓰인다</td>
+          </tr>
+          <tr>
+            <td>내신이 낮아도?</td>
+            <td>3등급도 학생부 잘 만들면 인서울 가능</td>
+          </tr>
+          <tr>
+            <td>지역인재 전형</td>
+            <td>광역시 포함 여부 확인 필요</td>
+          </tr>
+          <tr>
+            <td>글쓰기 능력 (2033 입시)</td>
+            <td>서술형 평가 비중 80% 추세. 언어 능력 반드시 길러야 함</td>
+          </tr>
+          <tr>
+            <td>질병 결석</td>
+            <td>고대는 사유 반드시 필요</td>
+          </tr>
+          <tr>
+            <td>수학 미리 줄여도?</td>
+            <td>수학은 미리 줄이면 ✗ → 생기부의 바탕</td>
+          </tr>
+          <tr>
+            <td>사설 관리</td>
+            <td>받지 말 것. 짜여진 티 남. 받더라도 의존 말고 활용만 할 것. 인간다운 틈이 필요함</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 10. 핵심 태도 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2 class="section-title"><em>핵심 태도</em> 요약</h2>
+    </div>
+    <div class="card">
+      <div class="card-label neutral">기억할 것</div>
+      <ul>
+        <li><strong>초등부터</strong> 스스로 해보는 습관 → 처음부터 개입하지 말고 기다릴 것</li>
+        <li><strong>선행학습</strong>: 잘하는 것보다 <strong>못하는 부분을 먼저 보완</strong>해야 고등가서 티 안 남</li>
+        <li><strong>학군지</strong>가 학종에 유리</li>
+        <li>생기부는 <strong>인간다운 틈</strong>이 있어야 함 — 너무 완벽하면 오히려 역효과</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>최상위권 생기부 특강 · 정성민 · 2025</p>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
